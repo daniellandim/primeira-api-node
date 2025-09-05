@@ -26,26 +26,24 @@ class CustomerFilter extends Filter {
 
         this.where.created_at = {
             ...(this.where.created_at || {}),
-            [Op.gte]: parseISO(createdBefore),
+            [Op.lte]: parseISO(createdBefore),
         };
 
     }
 
     createdAfter() {
         const {createdAfter} = this.query;
-
         this.where.created_at = {
             ...(this.where.created_at || {}),
-            [Op.lte]: parseISO(createdAfter),
+            [Op.gte]: parseISO(createdAfter),
         };
-
     }
 
     updatedBefore() {
         const {updatedBefore} = this.query;
         this.where.updated_at = {
             ...(this.where.updated_at || {}),
-            [Op.gte]: parseISO(updatedBefore),
+            [Op.lte]: parseISO(updatedBefore),
         };
 
     }
@@ -55,7 +53,7 @@ class CustomerFilter extends Filter {
 
         this.where.updated_at = {
             ...(this.where.updated_at || {}),
-            [Op.lte]: parseISO(updatedAfter),
+            [Op.gte]: parseISO(updatedAfter),
         };
 
     }

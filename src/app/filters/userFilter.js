@@ -20,7 +20,7 @@ class UserFilter extends Filter {
 
         this.where.created_at = {
             ...(this.where.created_at || {}),
-            [Op.gte]: parseISO(createdBefore),
+            [Op.lte]: parseISO(createdBefore),
         };
 
     }
@@ -30,7 +30,7 @@ class UserFilter extends Filter {
 
         this.where.created_at = {
             ...(this.where.created_at || {}),
-            [Op.lte]: parseISO(createdAfter),
+            [Op.gte]: parseISO(createdAfter),
         };
 
     }
@@ -39,7 +39,7 @@ class UserFilter extends Filter {
         const {updatedBefore} = this.query;
         this.where.updated_at = {
             ...(this.where.updated_at || {}),
-            [Op.gte]: parseISO(updatedBefore),
+            [Op.lte]: parseISO(updatedBefore),
         };
 
     }
@@ -49,7 +49,7 @@ class UserFilter extends Filter {
 
         this.where.updated_at = {
             ...(this.where.updated_at || {}),
-            [Op.lte]: parseISO(updatedAfter),
+            [Op.gte]: parseISO(updatedAfter),
         };
 
     }
