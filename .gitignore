@@ -1,0 +1,24 @@
+# Arquivos de dependências e de build
+node_modules/
+dist/
+build/
+coverage/
+
+# Arquivos de log e de cache
+*.log
+npm-debug.log*
+.npm/
+.yarn-cache/
+
+# Arquivos de ambiente e sensíveis
+.env
+.env.local
+.env.development
+.env.production
+
+# Arquivos do IDE (Visual Studio Code, JetBrains/WebStorm/IntelliJ/etc.)
+.vscode/
+.idea/
+*.iml
+.DS_Store # Mac
+Thumbs.db # Windows
