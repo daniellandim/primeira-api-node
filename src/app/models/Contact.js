@@ -1,5 +1,5 @@
-import Sequelize, { Model } from 'sequelize';
 import BaseModel from "./BaseModel";
+import Sequelize from 'sequelize';
 
 class Contact extends BaseModel {
     static init(sequelize){
@@ -22,6 +22,10 @@ class Contact extends BaseModel {
 
     static associate(models){
         this.belongsTo(models.Customer, { foreignKey: 'customer_id'});
+        this.belongsTo(models.ContactType, {
+            foreignKey: 'contact_type_id',
+            as: 'ContactType'
+        });
     }
 }
 export default Contact;

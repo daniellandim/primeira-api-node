@@ -4,8 +4,9 @@ import Customer from "../app/models/Customer";
 import Contact from "../app/models/Contact";
 import User from "../app/models/User";
 import File from "../app/models/File";
+import ContactType from "../app/models/ContactType";
 
-const models = [Customer, Contact, File,User];
+const models = [Customer, Contact, File, User, ContactType];
 
 class Database {
     constructor() {

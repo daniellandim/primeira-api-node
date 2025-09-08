@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 import Customer from "../models/Customer";
-import CustomerResource from "../resources/CustomerResource";
 import CustomerFilter from "../filters/customerFilter";
+
 
 class CustomersController {
     async index(request, response) {
@@ -10,10 +10,8 @@ class CustomersController {
         const customers = await Customer
             .query()
             .where(filter.where)
-            .with(['Contacts'])
+            .with(['Contacts.ContactType'])
             .paginate(request);
-
-        customers.data = CustomerResource.collection(customers.data, { withContacts: true });
 
         return response.json(customers);
     }
