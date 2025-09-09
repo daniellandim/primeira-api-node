@@ -1,6 +1,7 @@
 import * as Yup from "yup";
 import Customer from "../models/Customer";
 import CustomerFilter from "../filters/customerFilter";
+import CustomerResource from "../resources/customerResource";
 
 
 class CustomersController {
@@ -13,7 +14,15 @@ class CustomersController {
             .with(['Contacts.ContactType'])
             .paginate(request);
 
-        return response.json(customers);
+        return response.json({
+            data: CustomerResource.collection(customers.data)
+                .only({
+                    CustomerResource: ['name', 'Contacts'],
+                    ContactResource: ['name', 'email', 'ContactType'],
+                }),
+            meta: customers.meta,
+            links: customers.links,
+        });
     }
 
     async show(request, response) {

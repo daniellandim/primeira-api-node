@@ -1,30 +1,22 @@
-class CustomerResource {
-    static toArray(customer, { withContacts = false } = {}) {
-        const base = {
-            id: customer.id,
-            name: customer.name,
-            email: customer.email,
-            status: customer.status,
-            createdAt: customer.createdAt,
-            updatedAt: customer.updatedAt,
+import AbstractResource from './AbstractResource.js';
+import ContactResource from './ContactResource.js';
+
+class CustomerResource extends AbstractResource {
+    fields() {
+        return {
+            id: () => this.resource.id,
+            name: () => this.resource.name,
+            email: () => this.resource.email,
+            status: () => this.resource.status,
+            createdAt: () => this.resource.createdAt,
+            updatedAt: () => this.resource.updatedAt,
+            Contacts: () =>
+                this.collectionWhen(
+                    this.resource.Contacts && this.resource.Contacts.length,
+                    this.resource.Contacts,
+                    ContactResource
+                ),
         };
-
-        if (withContacts && customer.Contacts) {
-            base.contacts = customer.Contacts.map((contact) => ({
-                id: contact.id,
-                name: contact.name,
-                email: contact.email,
-                status: contact.status,
-                createdAt: contact.createdAt,
-                updatedAt: contact.updatedAt,
-            }));
-        }
-
-        return base;
-    }
-
-    static collection(customers, options = {}) {
-        return customers.map((c) => this.toArray(c, options));
     }
 }
 
